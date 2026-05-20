@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elite Snooker Club — Business Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #1a6b3a;
+    --green-light: #2d9653;
+    --green-dark: #0d3d20;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --ivory: #f5f0e8;
+    --dark: #0a0f0d;
+    --dark2: #111a14;
+    --dark3: #172014;
+    --gray: #8a9a8e;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--ivory);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 3rem;
+    background: rgba(10,15,13,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gray);
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-badge {
+    font-size: 0.68rem;
+    color: var(--gray);
+    letter-spacing: 0.06em;
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 0.25rem 0.75rem;
+    border-radius: 2px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: flex-start;
+    padding: 8rem 3rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 70% at 80% 50%, rgba(26,107,58,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(201,168,76,0.06) 0%, transparent 60%);
+  }
+  .hero-tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 2.5rem; height: 1px;
+    background: var(--gold);
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+  .hero-sub {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(1.5rem, 4vw, 3.5rem);
+    letter-spacing: 0.2em;
+    color: var(--green-light);
+    margin-bottom: 2rem;
+  }
+  .hero-desc {
+    max-width: 480px;
+    color: var(--gray);
+    line-height: 1.7;
+    font-size: 0.95rem;
+    margin-bottom: 2.5rem;
+  }
+  .hero-meta {
+    display: flex; gap: 3rem;
+    font-size: 0.78rem;
+    color: var(--gray);
+    letter-spacing: 0.06em;
+  }
+  .hero-meta strong {
+    display: block;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+  }
+
+  /* Ball decoration */
+  .ball-deco {
+    position: absolute;
+    right: 6%; top: 50%; transform: translateY(-50%);
+    width: clamp(180px, 22vw, 320px);
+    height: clamp(180px, 22vw, 320px);
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #2d9653 0%, #1a6b3a 40%, #0a2e16 100%);
+    box-shadow:
+      inset -20px -20px 40px rgba(0,0,0,0.5),
+      inset 10px 10px 20px rgba(255,255,255,0.08),
+      0 0 80px rgba(26,107,58,0.3);
+    animation: float 6s ease-in-out infinite;
+  }
+  .ball-deco::after {
+    content: '';
+    position: absolute;
+    top: 18%; left: 22%;
+    width: 30%; height: 20%;
+    background: rgba(255,255,255,0.12);
+    border-radius: 50%;
+    transform: rotate(-30deg);
+    filter: blur(4px);
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(-50%) translateY(0); }
+    50% { transform: translateY(-50%) translateY(-16px); }
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 5rem 3rem;
+    position: relative;
+  }
+  .section-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1; height: 1px;
+    background: linear-gradient(to right, rgba(201,168,76,0.4), transparent);
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    margin-bottom: 0.5rem;
+    line-height: 1.1;
+  }
+  .section-title em { font-style: italic; color: var(--gold-light); }
+  .section-intro {
+    color: var(--gray);
+    max-width: 620px;
+    line-height: 1.7;
+    font-size: 0.92rem;
+    margin-bottom: 3rem;
+  }
+
+  /* divider line */
+  .divider {
+    width: 100%; height: 1px;
+    background: linear-gradient(to right, transparent, rgba(201,168,76,0.2), transparent);
+    margin: 0;
+  }
+
+  /* ── BUSINESS MODEL ── */
+  #business { background: var(--dark2); }
+  .biz-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+  .biz-card {
+    border: 1px solid rgba(201,168,76,0.12);
+    background: rgba(26,107,58,0.05);
+    padding: 2rem 1.5rem;
+    border-radius: 4px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .biz-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(to right, var(--green), var(--gold));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .biz-card:hover { border-color: rgba(201,168,76,0.3); transform: translateY(-3px); }
+  .biz-card:hover::before { opacity: 1; }
+  .biz-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+  .biz-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.12em;
+    font-size: 1rem;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+  .biz-card p { font-size: 0.85rem; color: var(--gray); line-height: 1.6; }
+
+  /* ── FINANCIALS ── */
+  #financials { background: var(--dark3); }
+  .fin-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+  .fin-table { width: 100%; border-collapse: collapse; }
+  .fin-table caption {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    font-size: 0.95rem;
+    text-align: left;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    caption-side: top;
+  }
+  .fin-table th {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gray);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    padding: 0.6rem 0;
+    text-align: left;
+  }
+  .fin-table td {
+    padding: 0.7rem 0;
+    font-size: 0.88rem;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    color: var(--ivory);
+  }
+  .fin-table td:last-child { text-align: right; color: var(--gold-light); font-weight: 500; }
+  .fin-table tr.total td { color: var(--green-light); font-weight: 500; border-top: 1px solid rgba(201,168,76,0.2); }
+
+  .roi-box {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, rgba(26,107,58,0.15), rgba(201,168,76,0.05));
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 6px;
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+  .roi-stat { text-align: center; }
+  .roi-stat .val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    display: block;
+  }
+  .roi-stat .lbl {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-top: 0.25rem;
+  }
+
+  /* ── SWOT ── */
+  #swot { background: var(--dark2); }
+  .swot-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  .swot-card {
+    padding: 2rem;
+    border-radius: 4px;
+    position: relative;
+  }
+  .swot-S { background: rgba(26,107,58,0.15); border: 1px solid rgba(26,107,58,0.3); }
+  .swot-W { background: rgba(180,60,60,0.1); border: 1px solid rgba(180,60,60,0.25); }
+  .swot-O { background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.2); }
+  .swot-T { background: rgba(100,100,140,0.1); border: 1px solid rgba(100,100,140,0.25); }
+  .swot-card .tag {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    margin-bottom: 0.4rem;
+    display: block;
+  }
+  .swot-S .tag { color: var(--green-light); }
+  .swot-W .tag { color: #e87070; }
+  .swot-O .tag { color: var(--gold); }
+  .swot-T .tag { color: #9090c0; }
+  .swot-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    margin-bottom: 1rem;
+  }
+  .swot-card ul { list-style: none; }
+  .swot-card ul li {
+    font-size: 0.84rem;
+    color: var(--gray);
+    line-height: 1.5;
+    padding: 0.35rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    display: flex; gap: 0.6rem; align-items: flex-start;
+  }
+  .swot-card ul li::before { content: '—'; opacity: 0.4; flex-shrink: 0; }
+
+  /* ── MARKETING ── */
+  #marketing { background: var(--dark3); }
+  .mkt-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .mkt-card {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 1.75rem;
+    border-radius: 4px;
+    transition: border-color 0.3s;
+  }
+  .mkt-card:hover { border-color: rgba(201,168,76,0.25); }
+  .mkt-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+  }
+  .mkt-card ul { list-style: none; }
+  .mkt-card ul li {
+    font-size: 0.82rem;
+    color: var(--gray);
+    line-height: 1.6;
+    padding: 0.3rem 0;
+  }
+  .mkt-card ul li::before { content: '✦ '; color: var(--green-light); font-size: 0.6rem; }
+
+  /* ── OPERATIONS ── */
+  #operations { background: var(--dark2); }
+  .ops-timeline { max-width: 720px; }
+  .ops-item {
+    display: flex; gap: 2rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    animation: fadeUp 0.5s ease both;
+  }
+  .ops-phase {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    min-width: 90px;
+    padding-top: 0.15rem;
+  }
+  .ops-content h4 {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--ivory);
+    margin-bottom: 0.4rem;
+  }
+  .ops-content p { font-size: 0.82rem; color: var(--gray); line-height: 1.6; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #060a08;
+    border-top: 1px solid rgba(201,168,76,0.12);
+    padding: 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 2rem;
+  }
+  .footer-brand .name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    display: block;
+  }
+  .footer-brand .sub {
+    font-size: 0.75rem;
+    color: var(--gray);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .footer-right { text-align: right; font-size: 0.78rem; color: var(--gray); line-height: 1.8; }
+  .footer-right strong { color: var(--ivory); }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 3.5rem 1.5rem; }
+    .hero { padding: 7rem 1.5rem 3rem; }
+    .ball-deco { display: none; }
+    .fin-grid { grid-template-columns: 1fr; }
+    .swot-grid { grid-template-columns: 1fr; }
+    .mkt-grid { grid-template-columns: 1fr; }
+    .roi-box { grid-template-columns: 1fr 1fr; }
+    footer { flex-direction: column; align-items: flex-start; }
+    .footer-right { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Elite Snooker Club</div>
+  <ul class="nav-links">
+    <li><a href="#business">Business Model</a></li>
+    <li><a href="#financials">Financials & ROI</a></li>
+    <li><a href="#swot">SWOT</a></li>
+    <li><a href="#marketing">Marketing</a></li>
+    <li><a href="#operations">Operations</a></li>
+  </ul>
+  <div class="nav-badge">Business Plan 2024</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="ball-deco"></div>
+  <p class="hero-tag">Business Plan Presentation</p>
+  <h1><em>Elite</em><br>Snooker</h1>
+  <p class="hero-sub">Club</p>
+  <p class="hero-desc">
+    A premium snooker and billiards venue redefining recreational sports culture —
+    delivering a refined, members-first experience with professional-grade facilities,
+    coaching, and a vibrant competitive community.
+  </p>
+  <div class="hero-meta">
+    <div><strong>12</strong> Snooker Tables</div>
+    <div><strong>PKR 85 Lac</strong> Initial Investment</div>
+    <div><strong>18 Mo</strong> Break-Even Target</div>
+    <div><strong>Annas Shakeel</strong> Founder</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- BUSINESS MODEL -->
+<section id="business">
+  <p class="section-label">01 — Business Model</p>
+  <h2 class="section-title">How <em>Elite</em> Makes Money</h2>
+  <p class="section-intro">
+    A diversified revenue model built on table-time rentals, membership tiers,
+    coaching programs, F&amp;B, and tournaments — minimizing single-stream dependency.
+  </p>
+  <div class="biz-grid">
+    <div class="biz-card">
+      <div class="biz-icon">🎱</div>
+      <h3>Table Rental</h3>
+      <p>Hourly rate pricing for casual drop-in players. Peak-hour premium (evenings &amp; weekends). Group booking discounts.</p>
+    </div>
+    <div class="biz-card">
+      <div class="biz-icon">🪪</div>
+      <h3>Membership Tiers</h3>
+      <p>Bronze, Silver &amp; Gold monthly/annual plans giving discounted rates, reserved table slots, and exclusive member events.</p>
+    </div>
+    <div class="biz-card">
+      <div class="biz-icon">🏆</div>
+      <h3>Tournaments & Leagues</h3>
+      <p>Weekly in-house leagues, monthly open tournaments, and corporate challenge cups with entry fees and sponsorships.</p>
+    </div>
+    <div class="biz-card">
+      <div class="biz-icon">🎓</div>
+      <h3>Coaching Academy</h3>
+      <p>Certified coaching sessions (beginner to advanced), junior academy programs, and private 1-on-1 lessons.</p>
+    </div>
+    <div class="biz-card">
+      <div class="biz-icon">☕</div>
+      <h3>Café & F&B</h3>
+      <p>In-club café serving beverages, light meals, and snacks. High-margin ancillary revenue with low operational overhead.</p>
+    </div>
+    <div class="biz-card">
+      <div class="biz-icon">🛒</div>
+      <h3>Pro Shop</h3>
+      <p>Branded merchandise, cues, accessories, and gear. Online sales channel planned for Year 2 expansion.</p>
+    </div>
+    <div class="biz-card">
+      <div class="biz-icon">🤝</div>
+      <h3>Corporate Events</h3>
+      <p>Private venue hire for team-building, corporate competitions, and VIP evenings with full-service packages.</p>
+    </div>
+    <div class="biz-card">
+      <div class="biz-icon">📺</div>
+      <h3>Streaming & Media</h3>
+      <p>Live-stream local tournaments via social platforms. Sponsorship inventory on table-side banners and digital screens.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FINANCIALS & ROI -->
+<section id="financials">
+  <p class="section-label">02 — Financials & ROI</p>
+  <h2 class="section-title"><em>Numbers</em> That Work</h2>
+  <p class="section-intro">
+    Conservative projections based on 60% average table occupancy in Year 1, rising to 80% by Year 2.
+    All figures in Pakistani Rupees (PKR).
+  </p>
+
+  <!-- ROI Key Stats -->
+  <div class="roi-box" style="margin-bottom:2.5rem;">
+    <div class="roi-stat"><span class="val">PKR 85 Lac</span><span class="lbl">Total Investment</span></div>
+    <div class="roi-stat"><span class="val">34%</span><span class="lbl">Year 2 ROI</span></div>
+    <div class="roi-stat"><span class="val">18 Mo</span><span class="lbl">Break-Even Point</span></div>
+    <div class="roi-stat"><span class="val">PKR 29 Lac</span><span class="lbl">Net Profit (Yr 2)</span></div>
+  </div>
+
+  <div class="fin-grid">
+    <!-- Startup Costs -->
+    <div>
+      <table class="fin-table">
+        <caption>Startup Investment Breakdown</caption>
+        <thead>
+          <tr><th>Item</th><th style="text-align:right">PKR</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Venue Lease (6-month deposit)</td><td>12,00,000</td></tr>
+          <tr><td>Snooker Tables × 12 (professional grade)</td><td>24,00,000</td></tr>
+          <tr><td>Interior Fit-Out & Lighting</td><td>15,00,000</td></tr>
+          <tr><td>Café Equipment & Setup</td><td>6,00,000</td></tr>
+          <tr><td>Pro Shop Inventory (initial)</td><td>3,00,000</td></tr>
+          <tr><td>Technology (POS, booking system)</td><td>2,50,000</td></tr>
+          <tr><td>Marketing & Launch Campaign</td><td>5,00,000</td></tr>
+          <tr><td>Legal, Licenses & Permits</td><td>2,00,000</td></tr>
+          <tr><td>Working Capital Reserve</td><td>15,50,000</td></tr>
+          <tr class="total"><td><strong>Total</strong></td><td><strong>85,00,000</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Revenue Projections -->
+    <div>
+      <table class="fin-table">
+        <caption>Annual Revenue Projections</caption>
+        <thead>
+          <tr><th>Revenue Stream</th><th style="text-align:right">Year 1 (PKR)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Table Rental</td><td>36,00,000</td></tr>
+          <tr><td>Memberships</td><td>12,00,000</td></tr>
+          <tr><td>Tournaments & Leagues</td><td>8,00,000</td></tr>
+          <tr><td>Coaching Academy</td><td>6,00,000</td></tr>
+          <tr><td>Café & F&B</td><td>9,00,000</td></tr>
+          <tr><td>Corporate Events</td><td>4,00,000</td></tr>
+          <tr><td>Pro Shop</td><td>2,00,000</td></tr>
+          <tr class="total"><td><strong>Total Revenue</strong></td><td><strong>77,00,000</strong></td></tr>
+        </tbody>
+      </table>
+      <br>
+      <table class="fin-table">
+        <caption>Annual Operating Expenses (Year 1)</caption>
+        <thead>
+          <tr><th>Expense</th><th style="text-align:right">PKR</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Rent & Utilities</td><td>18,00,000</td></tr>
+          <tr><td>Staff Salaries (6 FTE)</td><td>21,00,000</td></tr>
+          <tr><td>F&B Cost of Goods</td><td>3,60,000</td></tr>
+          <tr><td>Marketing (ongoing)</td><td>3,00,000</td></tr>
+          <tr><td>Maintenance & Equipment</td><td>2,40,000</td></tr>
+          <tr><td>Insurance & Admin</td><td>1,50,000</td></tr>
+          <tr class="total"><td><strong>Total OpEx</strong></td><td><strong>49,50,000</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SWOT -->
+<section id="swot">
+  <p class="section-label">03 — SWOT Analysis</p>
+  <h2 class="section-title">Strategic <em>Position</em></h2>
+  <p class="section-intro">
+    A structured look at internal capabilities and external market dynamics to guide our strategic decisions.
+  </p>
+  <div class="swot-grid">
+    <div class="swot-card swot-S">
+      <span class="tag">Strengths</span>
+      <h3>What We Do Well</h3>
+      <ul>
+        <li>Professional-grade tables — best quality in the local market</li>
+        <li>Diversified revenue streams reduce financial risk</li>
+        <li>Premium brand positioning attracts loyal, high-value clientele</li>
+        <li>Coaching academy builds community and recurring revenue</li>
+        <li>Prime location with strong foot traffic and accessibility</li>
+        <li>Experienced management with sport &amp; hospitality background</li>
+      </ul>
+    </div>
+    <div class="swot-card swot-W">
+      <span class="tag">Weaknesses</span>
+      <h3>Areas to Improve</h3>
+      <ul>
+        <li>High initial capital requirement and fixed costs</li>
+        <li>Niche sport — smaller addressable market vs mainstream fitness</li>
+        <li>Revenue dependent on physical visits (no digital product yet)</li>
+        <li>Limited brand recognition as a new entrant</li>
+        <li>Seasonal fluctuations during holiday periods</li>
+        <li>Skilled coaching staff can be scarce and costly</li>
+      </ul>
+    </div>
+    <div class="swot-card swot-O">
+      <span class="tag">Opportunities</span>
+      <h3>Growth Potential</h3>
+      <ul>
+        <li>Growing demand for premium recreational &amp; leisure experiences</li>
+        <li>Snooker gaining mainstream popularity via global tournaments</li>
+        <li>Corporate wellness &amp; team-building market is expanding</li>
+        <li>Youth development programs under-served in the region</li>
+        <li>Franchise expansion potential across multiple cities</li>
+        <li>Online coaching and streaming as digital revenue channels</li>
+      </ul>
+    </div>
+    <div class="swot-card swot-T">
+      <span class="tag">Threats</span>
+      <h3>Risks to Navigate</h3>
+      <ul>
+        <li>New competitors entering the market as segment grows</li>
+        <li>Rising real estate and operational costs in urban areas</li>
+        <li>Economic downturns reducing discretionary leisure spending</li>
+        <li>Changing consumer trends toward digital entertainment</li>
+        <li>Regulatory changes affecting entertainment venues</li>
+        <li>Negative online reviews impacting early brand perception</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MARKETING -->
+<section id="marketing">
+  <p class="section-label">04 — Marketing Strategy</p>
+  <h2 class="section-title">Building the <em>Brand</em></h2>
+  <p class="section-intro">
+    A multi-channel approach combining digital engagement, community building, and strategic partnerships
+    to achieve 500+ active members within 12 months.
+  </p>
+  <div class="mkt-grid">
+    <div class="mkt-card">
+      <h3>Digital & Social</h3>
+      <ul>
+        <li>Instagram &amp; TikTok content (shots, tutorials, culture)</li>
+        <li>Google Ads targeting local leisure searches</li>
+        <li>YouTube coaching series for organic discovery</li>
+        <li>WhatsApp community for members &amp; events</li>
+        <li>SEO-optimised website with online booking</li>
+      </ul>
+    </div>
+    <div class="mkt-card">
+      <h3>Community & Events</h3>
+      <ul>
+        <li>Grand opening tournament with media coverage</li>
+        <li>Weekly free taster sessions for new players</li>
+        <li>Ramadan &amp; Eid special events &amp; promotions</li>
+        <li>School &amp; university outreach programs</li>
+        <li>Charity exhibition matches to build goodwill</li>
+      </ul>
+    </div>
+    <div class="mkt-card">
+      <h3>Partnerships & B2B</h3>
+      <ul>
+        <li>Corporate accounts with HR departments</li>
+        <li>Hotel concierge referral program</li>
+        <li>Sports equipment brand co-sponsorships</li>
+        <li>Collaboration with sports influencers</li>
+        <li>Partnership with local sports federations</li>
+      </ul>
+    </div>
+    <div class="mkt-card">
+      <h3>Membership Activation</h3>
+      <ul>
+        <li>Founding member rate for first 100 sign-ups</li>
+        <li>Referral rewards: 1 free hour per referral</li>
+        <li>Birthday privileges for active members</li>
+        <li>Leaderboard &amp; loyalty points system</li>
+        <li>Exclusive member-only tournament brackets</li>
+      </ul>
+    </div>
+    <div class="mkt-card">
+      <h3>Retention Strategy</h3>
+      <ul>
+        <li>Monthly newsletter with results &amp; club news</li>
+        <li>Personalised coaching progress tracking</li>
+        <li>Annual awards night for top players</li>
+        <li>Satisfaction surveys &amp; rapid feedback loops</li>
+        <li>App-based booking with push notifications</li>
+      </ul>
+    </div>
+    <div class="mkt-card">
+      <h3>Pricing Strategy</h3>
+      <ul>
+        <li>Competitive hourly rate: PKR 500–900/hr</li>
+        <li>Bronze membership: PKR 8,000/mo</li>
+        <li>Silver membership: PKR 15,000/mo</li>
+        <li>Gold (VIP) membership: PKR 28,000/mo</li>
+        <li>Annual plans: 15% saving vs monthly</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- OPERATIONS -->
+<section id="operations">
+  <p class="section-label">05 — Operations & Roadmap</p>
+  <h2 class="section-title">The Path <em>Forward</em></h2>
+  <p class="section-intro">
+    A phased launch strategy ensuring quality, community, and commercial performance are balanced
+    from day one through long-term growth.
+  </p>
+  <div class="ops-timeline">
+    <div class="ops-item">
+      <div class="ops-phase">Month 1–2</div>
+      <div class="ops-content">
+        <h4>Foundation & Setup</h4>
+        <p>Secure venue lease, complete interior fit-out, install tables, recruit and train staff, register business entity, launch social media presence and pre-membership campaign.</p>
+      </div>
+    </div>
+    <div class="ops-item">
+      <div class="ops-phase">Month 3</div>
+      <div class="ops-content">
+        <h4>Soft Launch & Preview</h4>
+        <p>Invite-only preview for founding members, coaches, and local press. Gather feedback, refine operations, test POS and booking systems. Begin coaching academy intake.</p>
+      </div>
+    </div>
+    <div class="ops-item">
+      <div class="ops-phase">Month 4</div>
+      <div class="ops-content">
+        <h4>Grand Opening</h4>
+        <p>Public launch with inaugural tournament, media event, live social coverage. Activate all membership tiers and begin corporate outreach. Target: 150 members by end of month.</p>
+      </div>
+    </div>
+    <div class="ops-item">
+      <div class="ops-phase">Month 5–12</div>
+      <div class="ops-content">
+        <h4>Growth & Optimisation</h4>
+        <p>Scale marketing, launch weekly leagues, grow coaching roster, and hit 500 active members. Introduce online booking app and loyalty programme. Monitor KPIs monthly.</p>
+      </div>
+    </div>
+    <div class="ops-item">
+      <div class="ops-phase">Year 2</div>
+      <div class="ops-content">
+        <h4>Expansion Planning</h4>
+        <p>Evaluate second location or franchise model. Launch online coaching channel. Explore national tournament partnerships. Target PKR 1.1 Crore revenue and 34% ROI on initial investment.</p>
+      </div>
+    </div>
+    <div class="ops-item">
+      <div class="ops-phase">Year 3+</div>
+      <div class="ops-content">
+        <h4>Brand Scaling</h4>
+        <p>Elite Snooker Club brand established as the regional premium standard. Franchise licensing, branded coaching curriculum, national competitive circuit presence, and potential investor round.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ISLAMABAD MARKET -->
+<section id="islamabad" style="background:var(--dark);">
+  <p class="section-label">06 — Islamabad Market &amp; Competitors</p>
+  <h2 class="section-title"><em>Islamabad</em> Landscape</h2>
+  <p class="section-intro">
+    Real competitor data from Google Maps — understanding the existing market helps Elite Snooker Club
+    identify the best location and pricing position in Islamabad.
+  </p>
+  <div style="background:rgba(26,107,58,0.08);border:1px solid rgba(201,168,76,0.2);border-radius:6px;padding:2rem;margin-bottom:2.5rem;">
+    <p class="section-label" style="margin-bottom:1rem;">Market Rates (PKR) — Islamabad 2024</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1.5rem;">
+      <div style="text-align:center;"><span style="font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--gold);display:block;">PKR 400</span><span style="font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gray);">Single Frame (budget)</span></div>
+      <div style="text-align:center;"><span style="font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--gold);display:block;">PKR 700</span><span style="font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gray);">Per Hour (standard)</span></div>
+      <div style="text-align:center;"><span style="font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--gold);display:block;">PKR 900+</span><span style="font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gray);">Per Hour (premium)</span></div>
+      <div style="text-align:center;"><span style="font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--gold);display:block;">PKR 800</span><span style="font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gray);">Double Frame</span></div>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;margin-bottom:2.5rem;">
+    <div class="biz-card" style="border-color:rgba(201,168,76,0.3);">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;"><h3 style="font-family:'Bebas Neue',sans-serif;letter-spacing:0.1em;font-size:0.9rem;color:var(--gold);margin:0;">The Baithak Club</h3><span style="font-size:0.78rem;color:#f5c842;">&#9733; 5.0</span></div>
+      <p style="font-size:0.72rem;color:var(--green-light);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.5rem;">F-11 Markaz &middot; 128 reviews</p>
+      <p style="font-size:0.82rem;color:var(--gray);line-height:1.6;">Premium multi-game venue. Snooker + PS5 + Table Tennis + Cafe. Pocket-friendly rates. Open till 5 AM. Strongest direct competitor.</p>
+      <p style="font-size:0.75rem;color:rgba(201,168,76,0.6);margin-top:0.75rem;">Hours: 12 PM -- 5 AM daily</p>
+    </div>
+    <div class="biz-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;"><h3 style="font-family:'Bebas Neue',sans-serif;letter-spacing:0.1em;font-size:0.9rem;color:var(--gold);margin:0;">24/7 Snooker Club</h3><span style="font-size:0.78rem;color:#f5c842;">&#9733; 4.9</span></div>
+      <p style="font-size:0.72rem;color:var(--green-light);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.5rem;">F-11 Markaz &middot; 51 reviews</p>
+      <p style="font-size:0.82rem;color:var(--gray);line-height:1.6;">Highest rated in Islamabad. Open 24 hrs. Superb table quality and fast cloth. Professional atmosphere. Reasonable pricing.</p>
+      <p style="font-size:0.75rem;color:rgba(201,168,76,0.6);margin-top:0.75rem;">24/7 &middot; +92 324 5330250</p>
+    </div>
+    <div class="biz-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;"><h3 style="font-family:'Bebas Neue',sans-serif;letter-spacing:0.1em;font-size:0.9rem;color:var(--gold);margin:0;">Snooker Time</h3><span style="font-size:0.78rem;color:#f5c842;">&#9733; 4.8</span></div>
+      <p style="font-size:0.72rem;color:var(--green-light);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.5rem;">G-8 Markaz &middot; 187 reviews</p>
+      <p style="font-size:0.82rem;color:var(--gray);line-height:1.6;">Popular with serious and pro players. Excellent late-night cafe. Best club in G-sector. Very clean with professional-grade tables.</p>
+      <p style="font-size:0.75rem;color:rgba(201,168,76,0.6);margin-top:0.75rem;">+92 334 5759079</p>
+    </div>
+    <div class="biz-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;"><h3 style="font-family:'Bebas Neue',sans-serif;letter-spacing:0.1em;font-size:0.9rem;color:var(--gold);margin:0;">Breakers Snooker</h3><span style="font-size:0.78rem;color:#f5c842;">&#9733; 4.4</span></div>
+      <p style="font-size:0.72rem;color:var(--green-light);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.5rem;">F-11 Markaz &middot; 423 reviews</p>
+      <p style="font-size:0.82rem;color:var(--gray);line-height:1.6;">Most reviewed club in Islamabad. PKR 700/hr. Wiraka and Shender tables. AC. Select One Plaza 3rd floor. 9AM-3AM.</p>
+      <p style="font-size:0.75rem;color:rgba(201,168,76,0.6);margin-top:0.75rem;">9 AM -- 3 AM &middot; +92 51 8431339</p>
+    </div>
+    <div class="biz-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;"><h3 style="font-family:'Bebas Neue',sans-serif;letter-spacing:0.1em;font-size:0.9rem;color:var(--gold);margin:0;">147 Snooker Legends 2</h3><span style="font-size:0.78rem;color:#f5c842;">&#9733; 4.2</span></div>
+      <p style="font-size:0.72rem;color:var(--green-light);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.5rem;">F-7 Markaz &middot; 158 reviews</p>
+      <p style="font-size:0.82rem;color:var(--gray);line-height:1.6;">6 snooker + 2 pool tables + private rooms. PKR 400 single / 800 double frame. Spacious and well-lit. Open 9AM-4AM.</p>
+      <p style="font-size:0.75rem;color:rgba(201,168,76,0.6);margin-top:0.75rem;">+92 51 8899147</p>
+    </div>
+    <div class="biz-card" style="border-color:rgba(45,150,83,0.4);background:rgba(26,107,58,0.12);">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;"><h3 style="font-family:'Bebas Neue',sans-serif;letter-spacing:0.1em;font-size:0.9rem;color:var(--green-light);margin:0;">Elite Snooker Club &#10022;</h3><span style="font-size:0.68rem;color:var(--gold);border:1px solid var(--gold);padding:0.15rem 0.4rem;border-radius:2px;">OUR CLUB</span></div>
+      <p style="font-size:0.72rem;color:var(--green-light);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.5rem;">Target: F-10 or G-9 Markaz</p>
+      <p style="font-size:0.82rem;color:var(--gray);line-height:1.6;">Positioning: premium coaching-focused club with F&amp;B and tournaments. PKR 600-900/hr. Gap in market for a true sports academy model.</p>
+      <p style="font-size:0.75rem;color:var(--green-light);margin-top:0.75rem;">By Annas Shakeel -- 2024</p>
+    </div>
+  </div>
+  <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.07);border-radius:6px;padding:2rem;">
+    <p class="section-label" style="margin-bottom:1.25rem;">Best Location Strategy</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;">
+      <div><h4 style="font-family:'Bebas Neue',sans-serif;letter-spacing:0.1em;color:var(--gold);font-size:0.85rem;margin-bottom:0.6rem;">&#127945; Recommended: F-10 Markaz</h4><p style="font-size:0.82rem;color:var(--gray);line-height:1.6;">Less saturated than F-11. High footfall from F-10, F-9, E-10 residents. Upper-middle-class demographic. Commercial plazas available. Near Zero Point.</p></div>
+      <div><h4 style="font-family:'Bebas Neue',sans-serif;letter-spacing:0.1em;color:var(--gold);font-size:0.85rem;margin-bottom:0.6rem;">&#127946; Alternative: G-9 / I-8 Markaz</h4><p style="font-size:0.82rem;color:var(--gray);line-height:1.6;">Lower rent, large student and working population. High volume market. Suits a value-premium hybrid approach for early traction.</p></div>
+      <div><h4 style="font-family:'Bebas Neue',sans-serif;letter-spacing:0.1em;color:#e87070;font-size:0.85rem;margin-bottom:0.6rem;">&#9888; Avoid: F-11 Markaz</h4><p style="font-size:0.82rem;color:var(--gray);line-height:1.6;">3 high-rated clubs already in same plaza. Over-saturated for a new entrant. High rent + strong existing customer loyalty = hard to break in.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <span class="name">Elite Snooker Club</span>
+    <span class="sub">Business Plan — Confidential</span>
+  </div>
+  <div class="footer-right">
+    <strong>Prepared by: Annas Shakeel</strong><br>
+    Founder & Director<br>
+    Elite Snooker Club<br>
+    © 2024 — All Rights Reserved
+  </div>
+</footer>
+
+</body>
+</html>
